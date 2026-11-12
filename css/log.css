@@ -1,0 +1,30 @@
+/* Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub
+   MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root. */
+:root { color-scheme: dark; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #111; color: #ddd; }
+header.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #333; background: #151515; }
+header.bar h1 { font-size: 16px; margin: 0 8px 0 0; }
+header.bar .status { margin-left: auto; opacity: .85; }
+select, input[type=search], button { background: #1d1d1d; color: inherit; border: 1px solid #444; border-radius: 4px; padding: 3px 6px; }
+button.on { border-color: var(--apk-accent, #c90); }
+#tail { flex: 1; overflow: auto; padding: 6px 0; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.line { display: grid; grid-template-columns: 7.5em 4.2em 9em 1fr; gap: 8px; padding: 1px 12px; border-left: 3px solid transparent; }
+.line:hover { background: #1a1a1a; }
+.line .ts, .line .src { opacity: .65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.line .lvl { text-transform: uppercase; font-weight: 600; }
+.line .msg { white-space: pre-wrap; word-break: break-word; }
+.line .msg code { opacity: .75; margin-left: 6px; cursor: pointer; text-decoration: underline dotted; }
+.line .msg .subj { opacity: .75; }
+.line .more { grid-column: 4; white-space: pre-wrap; opacity: .8; }
+.line.trace, .line.debug { opacity: .6; }
+.line.warn { border-left-color: var(--apk-state-kinda, #c90); }
+.line.warn .lvl { color: var(--apk-state-kinda, #c90); }
+.line.error { border-left-color: var(--apk-state-dead, #c33); background: rgba(170, 51, 51, .08); }
+.line.error .lvl { color: var(--apk-state-dead, #e55); }
+.explain { margin: 2px 0 4px; padding: 6px 10px; border: 1px solid #444; border-radius: 4px; background: #181818; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.explain ol { margin: 4px 0 0; padding-left: 20px; }
+.empty { opacity: .7; padding: 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+/* Haze until proven: no bus is not "nothing said". Clicks still pass. */
+body.apk-hazed #tail { filter: blur(.6px) saturate(.3); opacity: .55; }
+@media (max-width: 640px) { .line { grid-template-columns: 6.5em 3.6em 1fr; } .line .src { display: none; } .line .more { grid-column: 3; } }

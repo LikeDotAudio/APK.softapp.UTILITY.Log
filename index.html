@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log</title>
+  <!-- Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub
+       MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root.
+
+       LOG — the tail of every line anything on the bench says: the LogLines on
+       APK.audio/System/Log/{source}/{level} (contracts/src/report.ts), live,
+       filtered by source and level. A line that names a catalogue code opens
+       the catalogue's words (contracts/problems/problems.json). It reads
+       through the SDK only; it knows no source of its own. -->
+  <script>if (window.top !== window.self) document.documentElement.classList.add('apk-embedded');</script>
+  <link rel="stylesheet" href="vendor/apk-contracts/apk-tokens.css">
+  <link rel="stylesheet" href="css/log.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>🧾 Log</h1>
+    <select id="source" title="Show one sender"><option value="">Every source</option></select>
+    <select id="level" title="Show this level and worse"></select>
+    <input type="search" id="match" placeholder="Message, code, subject…">
+    <label title="Keep the newest line in view"><input type="checkbox" id="follow" checked> follow</label>
+    <button type="button" id="pause" title="Stop drawing new lines (they are still held)">Pause</button>
+    <button type="button" id="wipe" title="Forget the lines held on this page (nothing on the bus changes)">Clear view</button>
+    <span class="status" id="status">…</span>
+  </header>
+  <main id="tail"><div class="empty">Loading…</div></main>
+
+  <script src="vendor/apk-contracts/apk-contracts.global.js"></script>
+  <script src="/FrontEnd/shared/apk-bus.js"></script>
+  <script src="vendor/apk-softapp/apk-softapp.js"></script>
+  <script src="js/log-model.js"></script>
+  <script src="js/log.js"></script>
+</body>
+</html>
