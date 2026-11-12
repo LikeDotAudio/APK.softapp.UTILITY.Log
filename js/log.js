@@ -145,7 +145,7 @@
             }
             link = l;
             since = new Date().toISOString();
-            link.on('connect', status).on('close', status);
+            link.on('connect', redraw).on('close', redraw);   // the empty text says whether the bus is up, not only the status line
             link.subscribe(C.logWildcard(), function (topic, text) {
                 var h = model.ingest(topic, text);
                 if (h) append(h); else status();
