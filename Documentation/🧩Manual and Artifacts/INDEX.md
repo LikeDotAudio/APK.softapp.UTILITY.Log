@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | UTILITY.Log architecture |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.UTILITY.Log — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — UTILITY.Log |
 <!-- /wiki:index -->
