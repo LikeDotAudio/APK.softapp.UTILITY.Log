@@ -29,3 +29,17 @@ Problem codes used: `sdk_missing`, `broker_unreachable`, `bus_missing` (`js/log.
 
 ## Test
 `node --test js/log-model.test.js` runs 3 tests.
+
+## Page behaviour
+| Contract | Value | Kept at |
+|---|---|---|
+| Lines drawn | At most 2000 (the model holds up to 10000) | `js/log.js:19,77,133` |
+| Default level filter | `info` and worse | `js/log.js:134-136` |
+| Text filter | Matches `message`, `code`, `subject`, `detail`, `app`, `source`; case is ignored | `js/log-model.js:50-53` |
+| Code click | `APKContracts.problem(code)` gives `title`, `code`, `cause`, `fix[]` | `js/log.js:105-117` |
+| Embedded mode | Adds class `apk-embedded` to the root when framed | `index.html:15` |
+| Shared script | `/FrontEnd/shared/apk-bus.js` (served by the portal, not in this repo) | `index.html:33` |
+
+## Audit coverage
+Read in full: `.gitignore`, `README.md`, `index.html`, `css/log.css`, `js/log.js`, `js/log-model.js`, `js/log-model.test.js`.
+Not read: `vendor/` (copies of shared libraries), `Documentation/` other than this file. `contracts/src/report.ts` was searched for the cited lines only.
